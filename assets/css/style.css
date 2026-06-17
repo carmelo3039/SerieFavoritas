@@ -1,0 +1,461 @@
+/* =========================================================
+   TOKENS
+========================================================= */
+:root {
+  --bg: #11141c;
+  --panel: #1a1f2b;
+  --panel-border: #2a3142;
+  --gold: #e3b13c;
+  --gold-soft: #f0cf7e;
+  --cream: #f0ebe0;
+  --muted: #8b93a7;
+  --teal: #4fa298;
+  --rose: #d1574a;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(227, 177, 60, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(79, 162, 152, 0.07), transparent 45%);
+  color: var(--cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(32px, 9vw, 64px) clamp(16px, 5vw, 24px) clamp(32px, 7vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 4vw, 28px);
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+.rule {
+  width: 64px;
+  height: 2px;
+  margin: 20px auto;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 480px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 5vw, 28px);
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.field-number {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: #555f74;
+}
+
+.field input:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(227, 177, 60, 0.18);
+}
+
+.field input.field-input-error {
+  border-color: var(--rose);
+}
+
+.field input.field-input-error:focus-visible {
+  box-shadow: 0 0 0 3px rgba(209, 87, 74, 0.2);
+}
+
+.field-error {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--rose);
+}
+
+.btn-generate {
+  width: 100%;
+  padding: 13px 20px;
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+  color: #1c1404;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-generate:hover {
+  background: var(--gold-soft);
+}
+
+.btn-generate:active {
+  transform: scale(0.99);
+}
+
+.btn-generate:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   MARQUEE OUTPUT
+========================================================= */
+.marquee {
+  position: relative;
+  background: #0d1019;
+  border-radius: var(--radius);
+  padding: clamp(22px, 6vw, 28px) clamp(16px, 6vw, 28px) clamp(18px, 5vw, 24px);
+  text-align: center;
+  border: 1px solid var(--panel-border);
+}
+
+.marquee::before,
+.marquee::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--gold) 0 2px, transparent 2.5px);
+  background-size: 18px 6px;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}
+
+.marquee::before {
+  top: 10px;
+}
+
+.marquee::after {
+  bottom: 10px;
+}
+
+.marquee-label {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.marquee-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(18px, 3.4vw, 24px);
+  line-height: 1.5;
+  color: var(--gold-soft);
+  text-shadow: 0 0 18px rgba(227, 177, 60, 0.25);
+}
+
+/* =========================================================
+   TERMINAL (signature element)
+========================================================= */
+.terminal {
+  background: #0a0c12;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #11141d;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot-red {
+  background: #d1574a;
+}
+
+.dot-yellow {
+  background: #e3b13c;
+}
+
+.dot-green {
+  background: #4fa298;
+}
+
+.terminal-title {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.terminal-body {
+  margin: 0;
+  padding: clamp(14px, 4vw, 18px) clamp(14px, 5vw, 20px) clamp(16px, 5vw, 22px);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--cream);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.tok-comment {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.tok-keyword {
+  color: var(--teal);
+}
+
+.tok-var {
+  color: var(--gold-soft);
+}
+
+.tok-string {
+  color: #9fd6c8;
+}
+
+.tok-output {
+  color: var(--gold-soft);
+}
+
+.cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 4px;
+  background: var(--gold-soft);
+  vertical-align: -2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.page-footer {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.page-footer p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Telas largas: os 3 campos lado a lado, já que representam
+   um ranking de 3 posições e cabem confortavelmente em linha */
+@media (min-width: 700px) {
+  .field-group {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Tablets / celulares grandes em paisagem */
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 4px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+  }
+
+  .marquee {
+    padding: 26px 18px 20px;
+  }
+
+  .marquee::before,
+  .marquee::after {
+    left: 10px;
+    right: 10px;
+  }
+
+  .terminal-body {
+    font-size: 12px;
+  }
+
+  .field-error {
+    font-size: 12px;
+  }
+}
+
+/* Celulares bem estreitos */
+@media (max-width: 360px) {
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .field-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .btn-generate {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .terminal-bar {
+    padding: 8px 12px;
+  }
+
+  .terminal-title {
+    font-size: 11px;
+  }
+}
+
+/* Telas muito pequenas em altura (ex: celular em paisagem) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .page {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    gap: 16px;
+  }
+
+  .rule {
+    margin: 12px auto;
+  }
+}

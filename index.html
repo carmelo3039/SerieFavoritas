@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas 3 Séries Favoritas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header class="hero">
+      <p class="eyebrow">Exercício JavaScript — strings &amp; const</p>
+      <h1 class="title">Minhas 3 séries favoritas</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="subtitle">
+        Informe (ou ajuste) as suas três séries preferidas e a frase é montada
+        automaticamente — sem digitar o texto final e sem usar
+        <code>array[index]</code>.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2 class="sr-only">Formulário de séries favoritas</h2>
+
+      <form id="shows-form" novalidate>
+        <div class="field-group">
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-number">01</span>
+              <label for="show1">Série favorita</label>
+            </div>
+            <input type="text" id="show1" name="show1" placeholder="Ex: Breaking Bad" autocomplete="off" required>
+            <span class="field-error" id="error1" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-number">02</span>
+              <label for="show2">Série favorita</label>
+            </div>
+            <input type="text" id="show2" name="show2" placeholder="Ex: The Wire" autocomplete="off" required>
+            <span class="field-error" id="error2" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <span class="field-number">03</span>
+              <label for="show3">Série favorita</label>
+            </div>
+            <input type="text" id="show3" name="show3" placeholder="Ex: Chernobyl" autocomplete="off" required>
+            <span class="field-error" id="error3" role="alert"></span>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-generate">Gerar frase</button>
+      </form>
+    </section>
+
+    <section class="marquee">
+      <p class="marquee-label">Resultado</p>
+      <p class="marquee-text" id="marquee-output" aria-live="polite"></p>
+    </section>
+
+    <section class="terminal" aria-hidden="true">
+      <div class="terminal-bar">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span class="terminal-title">console</span>
+      </div>
+      <pre class="terminal-body" id="terminal-body"></pre>
+    </section>
+
+    <footer class="page-footer">
+      <p>HTML, CSS e JavaScript em arquivos separados — sem frameworks.</p>
+    </footer>
+
+  </main>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+
+</html>
